@@ -223,6 +223,8 @@ class SearchManager:
             resource_url=self.embeddings.endpoint,
             deployment_name=self.embeddings.deployment,
             model_name=self.embeddings.model_name,
+            # TODO: Switch to managed identity auth (auth_identity) instead of api_key.
+            api_key=self.embeddings.api_key,
             dimensions=self.embeddings.DIMENSIONS,
             inputs=[
                 InputFieldMappingEntry(name="text", source="/document/pages/*"),
