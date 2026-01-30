@@ -80,7 +80,7 @@ Any articles you wish to upload should be in JSON format in the `data/` folder. 
     "content": "Full article content...",
     "url": "https://example.com/article",
     "authors": ["Author 1", "Author 2", ...],
-    "publish_date": "2025-09-09T12:00:00Z",
+    "publish_date": "2025-09-09T12:00:00Z"
 }
 ```
 
@@ -107,7 +107,7 @@ This will:
 
 3. Launch Dewey
 ```bash
-python main.py
+python app/main.py
 ```
 The application will be available at `http://localhost:7860`. This project uses Gradio to create a user-friendly web interface for our machine learning model. You can learn more about Gradio at https://www.gradio.app/.
 

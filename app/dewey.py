@@ -87,6 +87,9 @@ class Dewey:
     def build_filter(self, metadata):
         filters = []
 
+        def escape_odata_string(value: str) -> str:
+            return value.replace("'", "''")
+
         # Date range filter
         if metadata["date_range"]["start_date"]:
             filters.append(f"publish_date ge {metadata['date_range']['start_date']}T00:00:00Z")
@@ -96,14 +99,22 @@ class Dewey:
 
         # Authors filter
         author_filters = []
-        author_names = [author['name'] for author in metadata["authors"]]
-        for author in author_names:
-            if author:
-                author_filters.append(f"a eq '{author}'")
+        author_names = []
+        for author in metadata.get("authors", []):
+            name = author.get("name") if isinstance(author, dict) else author
+            if not name:
+                continue
+            stripped = str(name).strip()
+            if stripped:
+                author_names.append(stripped)
 
-        author_filter_text = f"authors/any(a: {' or '.join(author_filters)})"
-        if author_filter_text:
-            filters.append(f"{author_filter_text}")
+        for author in author_names:
+            safe_author = escape_odata_string(author)
+            author_filters.append(f"a eq '{safe_author}'")
+
+        if author_filters:
+            author_filter_text = f"authors/any(a: {' or '.join(author_filters)})"
+            filters.append(author_filter_text)
 
         return None if len(filters) == 0 else " and ".join(filters)
     
