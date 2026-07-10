@@ -43,7 +43,7 @@ langchain-community==0.3.29
 langchain-core==0.3.75
 langchain-openai==0.3.32
 langchain-text-splitters==0.3.11
-langsmith==0.4.23
+langsmith==0.8.18
 markdown-it-py==4.0.0
 MarkupSafe==3.0.2
 marshmallow==3.26.1
