@@ -23,7 +23,7 @@ ffmpy==0.6.1
 filelock==3.19.1
 frozenlist==1.7.0
 fsspec==2025.9.0
-gradio==5.44.1
+gradio==6.15.1
 gradio_client==1.12.1
 groovy==0.1.2
 h11==0.16.0
